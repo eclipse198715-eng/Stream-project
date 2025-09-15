@@ -1,0 +1,14 @@
+Django==4.2.9
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+
+# Database drivers
+psycopg2-binary==2.9.7
+
+# Redis (для кэширования в продакшене)
+redis==5.0.1
+django-redis==5.4.0
+
+# Дополнительные утилиты
+python-decouple==3.8
+gunicorn==21.2.0 requests==2.31.0

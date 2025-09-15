@@ -1,0 +1,94 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+
+пиши всегда ответы на русском 
+# 🧠 Общие правила структуры и кодстиля (PulDor)
+
+## 📁 1. Структура внутри каждого приложения
+
+Каждое приложение должно содержать следующую структуру:
+
+apps/\<app\_name>/ 🔼 views/         # Контроллеры (APIView) 🔼 serializers/   # Сериализаторы (validation, structure) 🔼 querysets/     # Кастомные ORM-выборки 🔼 utils/         # Сервисы, permissions, enums, constants 🔼 models.py      # Модели данного приложения 🔼 urls.py        # Роутинг API
+
+---
+
+## 🧹 2. Подход по фичам (Feature-based)
+
+Каждая фича/функция оформляется отдельными файлами в каждой папке:
+
+views/set\_language.py serializers/set\_language.py querysets/user.py utils/services.py
+
+🔹 Если фича сложная — делить на несколько файлов (напр. `set_language_get.py`, `set_language_post.py`)
+
+---
+
+## 🧬 3. views/
+
+- Один файл — одна фича
+- Классы: `APIView`, `GenericAPIView`
+- Минимум логики внутри view
+
+---
+
+## 📆 4. serializers/
+
+- Один файл = сериализаторы для одной фичи
+- Вся валидация проводится здесь
+- Используй `ValidatorSerializer` для query-params
+
+---
+
+## 🔍 5. querysets/
+
+- Расширяем `BaseQuerySet`
+- Один файл = одна модель
+- Любые кастомные filter(), annotate(), etc.
+
+---
+
+## 🪰 6. utils/
+
+| Файл             | Назначение                                 |
+| ---------------- | ------------------------------------------ |
+| `services.py`    | Бизнес-логика, API-запросы, внешние вызовы |
+| `permissions.py` | Кастомные DRF permissions                  |
+| `enums.py`       | Enum-классы, статусы, роли                 |
+| `constants.py`   | Константы и статика                        |
+| `validators.py`  | Функции валидации, если нет в serializer   |
+
+---
+
+## 🎯 7. Общие кодстиль-правила
+
+- Форматирование: `black`, `flake8`, `isort`
+- Один файл — одна ответственность
+- Имена файлов: `snake_case`, отражают фичу (`create_goal.py`, `login.py`)
+- Комментарии только к сложной логике
+- Вся логика в `serializers` и `services`, а не в `views`
+
+---
+
+## 🔀 Пример (create\_goal)
+
+```
+apps/finance/
+🔼 views/create_goal.py
+🔼 serializers/create_goal.py
+🔼 querysets/goal.py
+🔼 utils/services.py
+```
+
+---
+
+## 📌 Резюме
+
+✅ Каждая фича — свой набор файлов\
+✅ Каждое приложение изолировано\
+✅ Код разделен по зонам ответственности\
+✅ Архитектура легко масштабируема и удобна для поддержки
+не писать коментарии 
+
+

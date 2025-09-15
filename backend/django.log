@@ -1,0 +1,27 @@
+Watching for file changes with StatReloader
+[26/Jul/2025 02:20:53] "GET /api/streams/mobile1/ HTTP/1.1" 200 303
+[26/Jul/2025 02:21:03] "OPTIONS /api/streams/ HTTP/1.1" 200 216
+[26/Jul/2025 02:21:05] "GET /api/streams/mobile1/ HTTP/1.1" 200 303
+Not Found: /favicon.ico
+[26/Jul/2025 02:21:05] "GET /favicon.ico HTTP/1.1" 404 2222
+/Users/muxammadchariev/Desktop/stream-project /backend/apps/streams/utils/services.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+July 26, 2025 - 02:20:46
+Django version 4.2.9, using settings 'config.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
+
+Watching for file changes with StatReloader
+[26/Jul/2025 02:21:29] "GET /api/streams/mobile1/ HTTP/1.1" 200 345
+[26/Jul/2025 02:21:30] "OPTIONS /api/streams/ HTTP/1.1" 200 216
+[26/Jul/2025 02:21:30] "OPTIONS /api/streams/ HTTP/1.1" 200 216
+[26/Jul/2025 02:21:56] "GET /api/streams/ HTTP/1.1" 200 405
+[26/Jul/2025 02:22:00] "OPTIONS /api/streams/ HTTP/1.1" 200 216
+[26/Jul/2025 02:22:14] "OPTIONS /api/streams/ HTTP/1.1" 200 216
+[26/Jul/2025 02:22:14] "OPTIONS /api/streams/ HTTP/1.1" 200 216
+[26/Jul/2025 02:22:15] "OPTIONS /api/streams/ HTTP/1.1" 200 216
+[26/Jul/2025 02:22:15] "OPTIONS /api/streams/ HTTP/1.1" 200 216
+[26/Jul/2025 02:22:15,419] - Broken pipe from ('127.0.0.1', 62862)
+[26/Jul/2025 02:22:45] "OPTIONS /api/streams/ HTTP/1.1" 200 216

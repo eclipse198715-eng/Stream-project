@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  srs:
+    image: ossrs/srs:5
+    container_name: srs-production
+    restart: unless-stopped
+    ports:
+      - "1935:1935"   # RTMP для стримов
+      - "8080:8080"   # HTTP/HLS для воспроизведения
+      - "1985:1985"   # API для мониторинга
+    volumes:
+      - "./conf/production.conf:/usr/local/srs/conf/srs.conf:ro"
+      - "./data:/usr/local/srs/objs/nginx/html"
+      - "/var/log/srs:/var/log/srs"
+    environment:
+      - SRS_LOG_LEVEL=info
+    networks:
+      - srs-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:1985/api/v1/summaries"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  srs-network:
+    driver: bridge

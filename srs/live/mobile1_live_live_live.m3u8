@@ -1,0 +1,18 @@
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-MEDIA-SEQUENCE:50
+#EXT-X-TARGETDURATION:1
+#EXTINF:1.000, no desc
+mobile1_live_live_live-588.ts
+#EXTINF:1.000, no desc
+mobile1_live_live_live-639.ts
+#EXTINF:1.000, no desc
+mobile1_live_live_live-491.ts
+#EXTINF:1.000, no desc
+mobile1_live_live_live-253.ts
+#EXTINF:1.000, no desc
+mobile1_live_live_live-435.ts
+#EXTINF:1.000, no desc
+mobile1_live_live_live-520.ts
+#EXTINF:1.000, no desc
+mobile1_live_live_live-852.ts

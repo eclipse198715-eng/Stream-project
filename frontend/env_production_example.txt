@@ -1,0 +1,11 @@
+# Production окружение для React
+
+# API бекенда
+REACT_APP_API_URL=https://yourdomain.com
+
+# SRS медиа сервер
+REACT_APP_SRS_BASE_URL=https://yourdomain.com:8080
+
+# Настройки сборки
+GENERATE_SOURCEMAP=false
+BUILD_PATH=build

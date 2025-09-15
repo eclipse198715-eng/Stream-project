@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORS Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; }
+        .test-result { padding: 10px; margin: 10px 0; border-radius: 4px; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; font-size: 16px; }
+        pre { white-space: pre-wrap; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h1>🎥 Stream API CORS Test</h1>
+    
+    <div>
+        <button onclick="testStreamAPI()">🧪 Test Streams API</button>
+        <button onclick="testOptions()">⚙️ Test OPTIONS</button>
+        <button onclick="clearResults()">🗑️ Clear</button>
+    </div>
+    
+    <div id="results"></div>
+    
+    <script>
+        const API_BASE = 'http://localhost:8000/api';
+        
+        function addResult(message, type = 'info', details = null) {
+            const resultsDiv = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `test-result ${type}`;
+            
+            let content = `<strong>${new Date().toLocaleTimeString()}</strong> - ${message}`;
+            if (details) {
+                content += `<br><pre>${details}</pre>`;
+            }
+            
+            div.innerHTML = content;
+            resultsDiv.appendChild(div);
+            resultsDiv.scrollTop = resultsDiv.scrollHeight;
+        }
+        
+        async function testStreamAPI() {
+            addResult('🚀 Тестируем основной API запрос...');
+            
+            try {
+                const response = await fetch(`${API_BASE}/streams/`, {
+                    method: 'GET',
+                    mode: 'cors',
+                    credentials: 'omit',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                    }
+                });
+                
+                addResult(`✅ Ответ получен: ${response.status} ${response.statusText}`, 'success');
+                
+                const headers = {};
+                for (let [key, value] of response.headers.entries()) {
+                    headers[key] = value;
+                }
+                addResult('📋 Response Headers:', 'info', JSON.stringify(headers, null, 2));
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    addResult(`📊 Данные получены: ${data.length} стримов`, 'success', JSON.stringify(data, null, 2));
+                } else {
+                    addResult(`❌ Ошибка HTTP: ${response.status}`, 'error');
+                }
+                
+            } catch (error) {
+                addResult(`❌ Ошибка запроса: ${error.message}`, 'error', error.stack);
+            }
+        }
+        
+        async function testOptions() {
+            addResult('🔍 Тестируем OPTIONS preflight запрос...');
+            
+            try {
+                const response = await fetch(`${API_BASE}/streams/`, {
+                    method: 'OPTIONS',
+                    mode: 'cors',
+                    headers: {
+                        'Origin': 'http://localhost:5173',
+                        'Access-Control-Request-Method': 'GET',
+                        'Access-Control-Request-Headers': 'content-type'
+                    }
+                });
+                
+                addResult(`✅ OPTIONS ответ: ${response.status}`, 'success');
+                
+                const headers = {};
+                for (let [key, value] of response.headers.entries()) {
+                    headers[key] = value;
+                }
+                addResult('📋 OPTIONS Headers:', 'info', JSON.stringify(headers, null, 2));
+                
+            } catch (error) {
+                addResult(`❌ OPTIONS ошибка: ${error.message}`, 'error');
+            }
+        }
+        
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+        }
+        
+        // Автотест при загрузке
+        window.onload = function() {
+            addResult('🌟 CORS тест инициализирован', 'info');
+            setTimeout(testStreamAPI, 1000);
+        };
+    </script>
+</body>
+</html> 

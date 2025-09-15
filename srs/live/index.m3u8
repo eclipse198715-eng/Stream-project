@@ -1,0 +1,18 @@
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-MEDIA-SEQUENCE:159
+#EXT-X-TARGETDURATION:1
+#EXTINF:1.000, no desc
+live/mobile1/2025/07/25/23/17/02/628.ts
+#EXTINF:1.000, no desc
+live/mobile1/2025/07/25/23/17/03/657.ts
+#EXTINF:1.000, no desc
+live/mobile1/2025/07/25/23/17/04/657.ts
+#EXTINF:1.000, no desc
+live/mobile1/2025/07/25/23/17/05/657.ts
+#EXTINF:1.000, no desc
+live/mobile1/2025/07/25/23/17/06/658.ts
+#EXTINF:1.000, no desc
+live/mobile1/2025/07/25/23/17/07/658.ts
+#EXTINF:0.626, no desc
+live/mobile1/2025/07/25/23/17/08/656.ts

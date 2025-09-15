@@ -1,0 +1,18 @@
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-MEDIA-SEQUENCE:883
+#EXT-X-TARGETDURATION:2
+#EXTINF:1.001, no desc
+mobile2-198.ts
+#EXTINF:1.000, no desc
+mobile2-253.ts
+#EXTINF:1.000, no desc
+mobile2-288.ts
+#EXTINF:1.001, no desc
+mobile2-217.ts
+#EXTINF:1.000, no desc
+mobile2-200.ts
+#EXTINF:1.001, no desc
+mobile2-198.ts
+#EXTINF:0.559, no desc
+mobile2-200.ts
